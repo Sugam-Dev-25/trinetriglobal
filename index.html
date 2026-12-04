@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TriNetri Global — Explore The World With TriNetri Global</title>
+
+  <!-- Google Fonts: Kaushan Script (Cursive Eyebrows), Outfit (Display Headings), Plus Jakarta Sans (Clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Brand Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            script: ['"Kaushan Script"', 'cursive'],
+            display: ['"Outfit"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            maroon: {
+              DEFAULT: '#8B1E24',
+              bright: '#9E1B24',
+              dark: '#6E1419',
+              light: '#B32830',
+            },
+            amberGold: {
+              DEFAULT: '#EAB308',
+              dark: '#CA8A04',
+              light: '#FACC15',
+            },
+            mist: '#F7F9FB',
+            charcoal: '#1E1E1E',
+          },
+          boxShadow: {
+            'card': '0 10px 30px rgba(15, 23, 42, 0.06)',
+            'card-hover': '0 18px 38px rgba(139, 30, 36, 0.14)',
+            'pill': '0 14px 34px rgba(0, 0, 0, 0.28)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      color: #1E293B;
+      background-color: #FFFFFF;
+      overflow-x: hidden;
+    }
+
+    /* Jagged 16-point Starburst Badge for 40% Off Promo */
+    .starburst-badge {
+      clip-path: polygon(
+        50% 0%, 61% 11%, 76% 6%, 81% 21%, 96% 24%, 91% 39%, 100% 50%,
+        91% 61%, 96% 76%, 81% 79%, 76% 94%, 61% 89%, 50% 100%,
+        39% 89%, 24% 94%, 19% 79%, 4% 76%, 9% 61%, 0% 50%,
+        9% 39%, 4% 24%, 19% 21%, 24% 6%, 39% 11%
+      );
+    }
+
+    /* Custom subtle date input styling inside dark glass search pill */
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(1);
+      opacity: 0.75;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-maroon selection:text-white">
+
+  <!-- ==================== 1. FULL-BLEED HERO & OVERLAY GLASS NAVBAR ==================== -->
+  <div id="home" class="relative w-full min-h-[640px] lg:min-h-[720px] flex flex-col justify-between overflow-hidden">
+    
+    <!-- Hero Background Image: Tropical Limestone Lagoon & Traveler Overlooking Turquoise Water -->
+    <img
+      src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=1920&q=85"
+      alt="Traveler in sunhat overlooking tropical limestone lagoon"
+      class="absolute inset-0 w-full h-full object-cover object-center scale-102"
+    />
+    <!-- Layered Gradient Overlay for Crisp Contrast -->
+    <div class="absolute inset-0 bg-gradient-to-b from-slate-950/65 via-slate-900/40 to-slate-950/65"></div>
+
+    <!-- Decorative Dashed Flight Path SVG & Tiny Golden Airplane -->
+    <svg class="hidden md:block absolute top-28 left-[14%] w-64 h-36 pointer-events-none opacity-85" viewBox="0 0 260 140" fill="none">
+      <path d="M10 115 C 65 40, 145 30, 225 68" stroke="#FACC15" stroke-width="1.6" stroke-dasharray="5 5" stroke-linecap="round"/>
+      <g transform="translate(222, 60) rotate(24)">
+        <path d="M0 8 L18 0 L13 8 L18 16 Z" fill="#EAB308"/>
+      </g>
+    </svg>
+
+    <!-- Sticky / Overlay Transparent Glass Navbar -->
+    <header id="main-navbar" class="sticky top-0 z-50 w-full bg-slate-950/45 backdrop-blur-md border-b border-white/15 transition-all duration-300">
+      <div class="w-full max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
+        
+        <!-- Brand Logo: Golden/Red Mountain & Cloud Emblem -->
+        <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-11 h-11 rounded-full bg-white/15 backdrop-blur-xs border border-amberGold/50 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+            <svg class="w-7 h-7" viewBox="0 0 40 40" fill="none">
+              <circle cx="20" cy="14" r="6" fill="#EAB308"/>
+              <path d="M6 28L15 16L22 24L27 18L34 28H6Z" fill="#9E1B24"/>
+              <path d="M10 31C10 28.5 12 27 14.5 27C15.5 25 17.5 24 20 24C22.5 24 24.5 25 25.5 27C28 27 30 28.5 30 31H10Z" fill="#FFFFFF"/>
+            </svg>
+          </div>
+          <div class="leading-none">
+            <span class="font-display text-lg sm:text-xl font-bold text-white tracking-tight block">
+              TriNetri <span class="text-amberGold">Global</span>
+            </span>
+            <span class="text-[10px] uppercase tracking-[0.22em] text-white/75 font-medium">Tours &amp; Travels</span>
+          </div>
+        </a>
+
+        <!-- Desktop Center Nav Links -->
+        <nav class="hidden lg:flex items-center space-x-9 text-sm font-medium text-white/90">
+          <a href="#home" class="text-amberGold font-semibold transition-colors">Home</a>
+          <a href="#about-us" class="hover:text-amberGold transition-colors">About Us</a>
+          <a href="#tour-packages" class="hover:text-amberGold transition-colors">Tour Packages</a>
+          <a href="#contact-footer" class="hover:text-amberGold transition-colors">Contact Us</a>
+        </nav>
+
+        <!-- Right CTA Pill Button + Mobile Hamburger -->
+        <div class="flex items-center gap-3">
+          <button onclick="openBookingModal('Custom Holiday Package', '$799')" class="inline-flex items-center gap-2.5 bg-maroon hover:bg-maroon-bright text-white text-xs sm:text-sm font-semibold pl-5 pr-2 py-2 rounded-full shadow-md transition-all cursor-pointer group">
+            <span>Book Now</span>
+            <span class="w-6 h-6 rounded-full bg-white text-maroon flex items-center justify-center transition-transform group-hover:translate-x-0.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+              </svg>
+            </span>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-lg text-white hover:bg-white/15">
+            <svg id="menu-open-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <svg id="menu-close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-drawer" class="hidden lg:hidden bg-slate-950/95 backdrop-blur-lg border-t border-white/10 px-6 py-5 space-y-3">
+        <a href="#home" class="mobile-link block py-1.5 text-sm font-semibold text-amberGold">Home</a>
+        <a href="#about-us" class="mobile-link block py-1.5 text-sm font-medium text-white hover:text-amberGold">About Us</a>
+        <a href="#tour-packages" class="mobile-link block py-1.5 text-sm font-medium text-white hover:text-amberGold">Tour Packages</a>
+        <a href="#blogs" class="mobile-link block py-1.5 text-sm font-medium text-white hover:text-amberGold">Travel Blogs</a>
+        <a href="#contact-footer" class="mobile-link block py-1.5 text-sm font-medium text-white hover:text-amberGold">Contact Us</a>
+      </div>
+    </header>
+
+    <!-- Center Hero Content & Floating 4-Segment Search Bar -->
+    <div class="relative z-10 w-full max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12 my-auto py-14 lg:py-20 text-center">
+      
+      <!-- Golden Cursive Eyebrow with Flanking Lines -->
+      <div class="inline-flex items-center justify-center gap-3 mb-3">
+        <span class="hidden sm:inline-block w-10 h-[1.5px] bg-amberGold/80"></span>
+        <p class="font-script text-xl sm:text-2xl lg:text-[26px] text-amberGold tracking-wide drop-shadow-xs">
+          Explore The World With TriNetri Global
+        </p>
+        <span class="hidden sm:inline-block w-10 h-[1.5px] bg-amberGold/80"></span>
+      </div>
+
+      <!-- Main Bold White Headline -->
+      <h1 class="font-display text-4xl sm:text-5xl lg:text-[62px] font-extrabold text-white leading-[1.12] tracking-tight mb-9 drop-shadow-sm">
+        Where Would You Like To go?
+      </h1>
+
+      <!-- Floating Dark Translucent Pill Search Bar -->
+      <form id="hero-search-form" class="max-w-4xl mx-auto bg-slate-950/80 backdrop-blur-md border border-white/20 rounded-2xl lg:rounded-full p-2.5 lg:pl-7 shadow-pill">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 lg:gap-0 items-center text-left">
+          
+          <!-- Segment 1: Destination -->
+          <div class="lg:col-span-3 px-3 py-1.5 lg:border-r border-white/15">
+            <label for="search-destination" class="block text-[11px] font-semibold uppercase tracking-wider text-amberGold mb-0.5">Destination</label>
+            <div class="flex items-center gap-2 text-white">
+              <svg class="w-4 h-4 text-amberGold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+              <select id="search-destination" class="w-full bg-transparent text-xs sm:text-sm font-medium text-white focus:outline-none cursor-pointer">
+                <option value="Bali, Indonesia" class="text-slate-900">Bali, Indonesia</option>
+                <option value="Passionate Paris" class="text-slate-900">Passionate Paris</option>
+                <option value="Netherlands" class="text-slate-900">Netherlands</option>
+                <option value="Himachal & Temple Yatra" class="text-slate-900">Himachal &amp; Temple Yatra</option>
+                <option value="Japan (Tokyo & Kyoto)" class="text-slate-900">Japan (Tokyo &amp; Kyoto)</option>
+                <option value="Vietnam" class="text-slate-900">Vietnam</option>
+                <option value="Australia" class="text-slate-900">Australia</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Segment 2: Activity -->
+          <div class="lg:col-span-3 px-3 py-1.5 lg:border-r border-white/15">
+            <label for="search-activity" class="block text-[11px] font-semibold uppercase tracking-wider text-amberGold mb-0.5">Activity</label>
+            <div class="flex items-center gap-2 text-white">
+              <svg class="w-4 h-4 text-amberGold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2a10 10 0 100 20 10 10 0 000-20zm3.5 6.5l-2.2 5.3-5.3 2.2 2.2-5.3 5.3-2.2z"/>
+              </svg>
+              <select id="search-activity" class="w-full bg-transparent text-xs sm:text-sm font-medium text-white focus:outline-none cursor-pointer">
+                <option value="Family Holiday" class="text-slate-900">Family Holiday</option>
+                <option value="Temple Yatra" class="text-slate-900">Temple Yatra</option>
+                <option value="Adventure & Trekking" class="text-slate-900">Adventure &amp; Trekking</option>
+                <option value="Honeymoon Escape" class="text-slate-900">Honeymoon Escape</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Segment 3: Date Range -->
+          <div class="lg:col-span-2 px-3 py-1.5 lg:border-r border-white/15">
+            <label for="search-date" class="block text-[11px] font-semibold uppercase tracking-wider text-amberGold mb-0.5">Date</label>
+            <div class="flex items-center gap-1.5 text-white">
+              <input id="search-date" type="date" value="2026-12-20" class="w-full bg-transparent text-xs font-medium text-white focus:outline-none" />
+            </div>
+          </div>
+
+          <!-- Segment 4: Guests -->
+          <div class="lg:col-span-2 px-3 py-1.5">
+            <label for="search-guests" class="block text-[11px] font-semibold uppercase tracking-wider text-amberGold mb-0.5">Guests</label>
+            <div class="flex items-center gap-2 text-white">
+              <svg class="w-4 h-4 text-amberGold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+              <select id="search-guests" class="w-full bg-transparent text-xs sm:text-sm font-medium text-white focus:outline-none cursor-pointer">
+                <option value="2 Adults" class="text-slate-900">2 Adults</option>
+                <option value="4 Family Members" class="text-slate-900">4 Family</option>
+                <option value="6+ Group" class="text-slate-900">6+ Group</option>
+                <option value="Solo Traveler" class="text-slate-900">1 Solo</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Search Submit Button -->
+          <div class="lg:col-span-2 flex justify-end">
+            <button type="submit" class="w-full lg:w-auto bg-maroon hover:bg-maroon-bright text-white text-sm font-semibold px-7 py-3.5 rounded-xl lg:rounded-full shadow-md transition-all cursor-pointer">
+              Search
+            </button>
+          </div>
+
+        </div>
+      </form>
+
+    </div>
+
+    <!-- Bottom Fade Edge -->
+    <div class="h-6 bg-gradient-to-t from-white to-transparent"></div>
+  </div>
+
+  <!-- ==================== 2. OUR LATEST TOUR DESTINATIONS & DUAL PROMO BANNERS ==================== -->
+  <section class="w-full bg-white py-14 lg:py-20">
+    <div class="w-full max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12">
+      
+      <!-- Section Header -->
+      <div class="mb-9">
+        <div class="flex items-center gap-2.5 mb-1">
+          <span class="w-7 h-[1.5px] bg-amberGold"></span>
+          <span class="font-script text-xl text-amberGold">Popular Places</span>
+        </div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900">
+          Our Latest Tour Destinations
+        </h2>
+      </div>
+
+      <!-- 4-Column Destination Cards Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+        
+        <!-- Card 1: Passionate Paris -->
+        <div onclick="openBookingModal('Passionate Paris Tour', '$1,149')" class="group relative h-[300px] rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover cursor-pointer">
+          <img
+            src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=750&q=85"
+            alt="Eiffel Tower in Passionate Paris"
+            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent"></div>
+          <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-amberGold block mb-0.5">France</span>
+              <h3 class="font-display text-xl font-bold text-white">Passionate Paris</h3>
+            </div>
+            <span class="w-8 h-8 rounded-full bg-white/20 backdrop-blur-xs text-white flex items-center justify-center group-hover:bg-maroon transition-colors">→</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Netherlands -->
+        <div onclick="openBookingModal('Netherlands Canal & Tulip Tour', '$1,089')" class="group relative h-[300px] rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover cursor-pointer">
+          <img
+            src="https://images.unsplash.com/photo-1534351590666-13e3e96b5017?auto=format&fit=crop&w=750&q=85"
+            alt="Amsterdam Canals in Netherlands"
+            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent"></div>
+          <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-amberGold block mb-0.5">Europe</span>
+              <h3 class="font-display text-xl font-bold text-white">Netherlands</h3>
+            </div>
+            <span class="w-8 h-8 rounded-full bg-white/20 backdrop-blur-xs text-white flex items-center justify-center group-hover:bg-maroon transition-colors">→</span>
+          </div>
+        </div>
+
+        <!-- Card 3: Himachal -->
+        <div onclick="openBookingModal('Himachal Valley & Temple Yatra', '$349')" class="group relative h-[300px] rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover cursor-pointer">
+          <img
+            src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=750&q=85"
+            alt="Lush Himalayan Mountains in Himachal"
+            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent"></div>
+          <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-amberGold block mb-0.5">India</span>
+              <h3 class="font-display text-xl font-bold text-white">Himachal</h3>
+            </div>
+            <span class="w-8 h-8 rounded-full bg-white/20 backdrop-blur-xs text-white flex items-center justify-center group-hover:bg-maroon transition-colors">→</span>
+          </div>
+        </div>
+
+        <!-- Card 4: Australia -->
+        <div onclick="openBookingModal('Australia Coastal & City Escape', '$1,499')" class="group relative h-[300px] rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover cursor-pointer">
+          <img
+            src="https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=750&q=85"
+            alt="Sydney Harbour Bridge and Cityscape in Australia"
+            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent"></div>
+          <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-amberGold block mb-0.5">Oceania</span>
+              <h3 class="font-display text-xl font-bold text-white">Australia</h3>
+            </div>
+            <span class="w-8 h-8 rounded-full bg-white/20 backdrop-blur-xs text-white flex items-center justify-center group-hover:bg-maroon transition-colors">→</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 2-Column Promotional Banner Row (Holiday Packages & Flight Bookings) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        
+        <!-- Left Promo Card: Holiday Packages (Sky-Blue Misty Mountain Theme) -->
+        <div class="relative rounded-2xl overflow-hidden bg-gradient-to-r from-sky-100 via-sky-50 to-white border border-sky-100 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-card">
+          
+          <!-- Left Image & Floating 20% Off Circle Badge -->
+          <div class="relative w-full sm:w-48 h-40 rounded-2xl overflow-hidden shrink-0 shadow-md">
+            <img
+              src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=550&q=85"
+              alt="Mountain Peak Hiker Holiday Packages"
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute top-2.5 right-2.5 w-14 h-14 rounded-full bg-sky-600/95 border-2 border-white text-white flex flex-col items-center justify-center text-center shadow-md leading-tight">
+              <span class="text-[9px] font-semibold uppercase">Save Up To</span>
+              <span class="font-display text-sm font-extrabold text-amberGold">20%</span>
+            </div>
+          </div>
+
+          <!-- Right Copy & Maroon Pill CTA -->
+          <div class="flex-1 text-center sm:text-left">
+            <h3 class="font-display text-2xl font-bold text-slate-900 mb-2">
+              Holiday Packages
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
+              Enjoy your dream vacation with our exclusive deals and custom itineraries tailored for families &amp; explorers.
+            </p>
+            <button onclick="openBookingModal('Holiday Package (20% Off Deal)', '$649')" class="inline-flex items-center gap-2.5 bg-maroon hover:bg-maroon-bright text-white text-xs font-semibold pl-5 pr-2 py-2 rounded-full shadow-sm transition-all cursor-pointer group">
+              <span>Book Now</span>
+              <span class="w-6 h-6 rounded-full bg-white text-maroon flex items-center justify-center group-hover:translate-x-0.5 transition-transform">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Promo Card: Flight Bookings (Bright Sky Airplane Taking Off) -->
+        <div class="relative rounded-2xl overflow-hidden min-h-[225px] p-6 sm:p-8 flex flex-col justify-between shadow-card">
+          <img
+            src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=950&q=85"
+            alt="Commercial Airplane Flying in Bright Blue Sky"
+            class="absolute inset-0 w-full h-full object-cover object-center"
+          />
+          <div class="absolute inset-0 bg-gradient-to-r from-sky-950/75 via-sky-900/45 to-transparent"></div>
+
+          <!-- Floating 25% Off Circle Badge on Right -->
+          <div class="relative z-10 flex items-start justify-between gap-4">
+            <div class="max-w-xs">
+              <h3 class="font-display text-2xl font-bold text-white mb-2">
+                Flight Bookings
+              </h3>
+              <p class="text-xs sm:text-sm text-sky-100 leading-relaxed mb-5">
+                We have best deals on domestic &amp; international flight tickets with zero hidden convenience fees.
+              </p>
+              <button onclick="openBookingModal('Flight Booking (25% Off Deal)', '$299')" class="inline-flex items-center gap-2.5 bg-maroon hover:bg-maroon-bright text-white text-xs font-semibold pl-5 pr-2 py-2 rounded-full shadow-md transition-all cursor-pointer group">
+                <span>Book Now</span>
+                <span class="w-6 h-6 rounded-full bg-white text-maroon flex items-center justify-center group-hover:translate-x-0.5 transition-transform">→</span>
+              </button>
+            </div>
+
+            <div class="w-16 h-16 rounded-full bg-sky-600/95 border-2 border-white text-white flex flex-col items-center justify-center text-center shadow-lg shrink-0 leading-tight">
+              <span class="font-display text-base font-extrabold text-amberGold">25%</span>
+              <span class="text-[10px] font-bold uppercase">Off</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 3. WELCOME / TRUSTED EXPERTS IN FAMILY TOURS & TEMPLE YATRAS ==================== -->
+  <section id="about-us" class="relative w-full min-h-[480px] lg:min-h-[540px] flex items-center overflow-hidden bg-slate-100">
+    <!-- Full-Bleed Misty Mountain Cliff Climber Background -->
+    <img
+      src="https://images.unsplash.com/photo-1522163182402-834f871fd851?auto=format&fit=crop&w=1920&q=85"
+      alt="Rock climber scaling steep mountain cliff in misty clouds"
+      class="absolute inset-0 w-full h-full object-cover object-right"
+    />
+    <!-- Foggy White-to-Transparent Left Gradient Overlay -->
+    <div class="absolute inset-0 bg-gradient-to-r from-white via-white/92 lg:via-white/80 to-transparent"></div>
+
+    <div class="relative z-10 w-full max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12 py-16 lg:py-20">
+      <div class="max-w-xl">
+        <!-- Watermark Cursive 'Welcome' -->
+        <span class="font-script text-4xl sm:text-5xl text-slate-300/90 select-none block -mb-3">
+          Welcome
+        </span>
+
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-slate-900 leading-tight mb-5">
+          Trusted Experts In Family Tours &amp; Temple Yatras
+        </h2>
+
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-7">
+          With over 15 years of dedicated hospitality, <strong>TriNetri Global</strong> crafts seamless multi-generational family holidays, sacred Char Dham &amp; Jyotirlinga temple yatras, and curated international getaways. From senior-friendly transport and pure sattvic meals to handpicked heritage stays, every detail is handled with care.
+        </p>
+
+        <div class="flex items-center gap-6">
+          <button onclick="openBookingModal('Family Tour & Temple Yatra Consultation', '$499')" class="inline-flex items-center gap-2.5 bg-maroon hover:bg-maroon-bright text-white text-xs sm:text-sm font-semibold pl-6 pr-2.5 py-2.5 rounded-full shadow-md transition-all cursor-pointer group">
+            <span>Learn More</span>
+            <span class="w-6 h-6 rounded-full bg-white text-maroon flex items-center justify-center group-hover:translate-x-0.5 transition-transform">→</span>
+          </button>
+
+          <!-- Decorative Golden Dashed Airplane Trail SVG -->
+          <svg class="hidden sm:block w-44 h-14 text-amberGold pointer-events-none" viewBox="0 0 180 56" fill="none">
+            <path d="M4 42 C 48 52, 105 16, 158 18" stroke="currentColor" stroke-width="1.8" stroke-dasharray="4 4" stroke-linecap="round"/>
+            <path d="M156 12 L172 18 L156 24 L160 18 Z" fill="currentColor"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. OUR MOST POPULAR ADVENTURES (COOL MIST GREY #F7F9FB) ==================== -->
+  <section id="tour-packages" class="w-full bg-mist py-16 lg:py-22">
+    <div class="w-full max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12">
+      
+      <!-- Header Row with Right-Aligned View All Pill -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <div class="flex items-center gap-2.5 mb-1">
+            <span class="w-7 h-[1.5px] bg-amberGold"></span>
+            <span class="font-script text-xl text-amberGold">Top Tour Packages</span>
+          </div>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900">
+            Our Most Popular Adventures
+          </h2>
+        </div>
+
+        <button onclick="openBookingModal('All International & Domestic Tour Packages', '$699')" class="self-start sm:self-auto inline-flex items-center gap-2.5 bg-maroon hover:bg-maroon-bright text-white text-xs font-semibold pl-5 pr-2 py-2 rounded-full shadow-xs transition-all cursor-pointer group">
+          <span>View All</span>
+          <span class="w-6 h-6 rounded-full bg-white text-maroon flex items-center justify-center group-hover:translate-x-0.5 transition-transform">→</span>
+        </button>
+      </div>
+
+      <!-- 3-Column Tour Package Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        
+        <!-- Package 1: Bali Tour Packages -->
+        <article class="bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-300 border border-slate-100 flex flex-col group">
+          <div class="relative h-60 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=85"
+              alt="Ulun Danu Beratan Temple in Bali"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <!-- Floating Rating Pill -->
+            <div class="absolute bottom-3 right-3 bg-white/95 backdrop-blur-xs px-3 py-1 rounded-full shadow-sm flex items-center gap-1 text-xs font-bold text-slate-800">
+              <span class="text-amberGold">★</span>
+              <span>4.9</span>
+              <span class="text-slate-400 font-medium">(120 Reviews)</span>
+            </div>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display text-xl font-bold text-slate-900 mb-2 group-hover:text-maroon transition-colors">
+                Bali Tour Packages
+              </h3>
+              <div class="flex flex-wrap items-center gap-4 text-xs text-slate-500 mb-5">
+                <span class="inline-flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 text-maroon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                  5 Days / 4 Nights
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 text-maroon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  </svg>
+                  Indonesia
+                </span>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+              <div>
+                <span class="font-display text-xl font-extrabold text-slate-900">$749</span>
+                <span class="text-xs text-slate-500">/ Person</span>
+              </div>
+              <button onclick="openBookingModal('Bali Tour Packages (5D/4N)', '$749')" class="inline-flex items-center gap-2 bg-maroon hover:bg-maroon-bright text-white text-xs font-semibold pl-4 pr-1.5 py-1.5 rounded-full shadow-xs transition-all cursor-pointer">
+                <span>Book Now</span>
+                <span class="w-5 h-5 rounded-full bg-white text-maroon flex items-center justify-center text-[11px]">→</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Package 2: Japan Tour Packages -->
+        <article class="bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-300 border border-slate-100 flex flex-col group">
+          <div class="relative h-60 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=85"
+              alt="Mount Fuji and Chureito Pagoda in Japan"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <!-- Floating Rating Pill -->
+            <div class="absolute bottom-3 right-3 bg-white/95 backdrop-blur-xs px-3 py-1 rounded-full shadow-sm flex items-center gap-1 text-xs font-bold text-slate-800">
+              <span class="text-amberGold">★</span>
+              <span>4.8</span>
+              <span class="text-slate-400 font-medium">(95 Reviews)</span>
+            </div>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display text-xl font-bold text-slate-900 mb-2 group-hover:text-maroon transition-colors">
+                Japan Tour Packages
+              </h3>
+              <div class="flex flex-wrap items-center gap-4 text-xs text-slate-500 mb-5">
+                <span class="inline-flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 text-maroon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                  7 Days / 6 Nights
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 text-maroon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  </svg>
+                  Tokyo &amp; Kyoto
+                </span>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+              <div>
+                <span class="font-display text-xl font-extrabold text-slate-900">$1,299</span>
+                <span class="text-xs text-slate-500">/ Person</span>
+              </div>
+              <button onclick="openBookingModal('Japan Tour Packages (7D/6N)', '$1,299')" class="inline-flex items-center gap-2 bg-maroon hover:bg-maroon-bright text-white text-xs font-semibold pl-4 pr-1.5 py-1.5 rounded-full shadow-xs transition-all cursor-pointer">
+                <span>Book Now</span>
+                <span class="w-5 h-5 rounded-full bg-white text-maroon flex items-center justify-center text-[11px]">→</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Package 3: Vietnam Tour Packages -->
+        <article class="bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-300 border border-slate-100 flex flex-col group">
+          <div class="relative h-60 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=800&q=85"
+              alt="Ha Long Bay Limestone Karsts in Vietnam"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <!-- Floating Rating Pill -->
+            <div class="absolute bottom-3 right-3 bg-white/95 backdrop-blur-xs px-3 py-1 rounded-full shadow-sm flex items-center gap-1 text-xs font-bold text-slate-800">
+              <span class="text-amberGold">★</span>
+              <span>4.9</span>
+              <span class="text-slate-400 font-medium">(110 Reviews)</span>
+            </div>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display text-xl font-bold text-slate-900 mb-2 group-hover:text-maroon transition-colors">
+                Vietnam Tour Packages
+              </h3>
+              <div class="flex flex-wrap items-center gap-4 text-xs text-slate-500 mb-5">
+                <span class="inline-flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 text-maroon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                  6 Days / 5 Nights
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 text-maroon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  </svg>
+                  Ha Long Bay
+                </span>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+              <div>
+                <span class="font-display text-xl font-extrabold text-slate-900">$699</span>
+                <span class="text-xs text-slate-500">/ Person</span>
+              </div>
+              <button onclick="openBookingModal('Vietnam Tour Packages (6D/5N)', '$699')" class="inline-flex items-center gap-2 bg-maroon hover:bg-maroon-bright text-white text-xs font-semibold pl-4 pr-1.5 py-1.5 rounded-full shadow-xs transition-all cursor-pointer">
+                <span>Book Now</span>
+                <span class="w-5 h-5 rounded-full bg-white text-maroon flex items-center justify-center text-[11px]">→</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. WHAT OUR TOURIST SAY! TESTIMONIALS SECTION ==================== -->
+  <section class="relative w-full bg-white py-16 lg:py-24 overflow-hidden">
+    
+    <!-- Faint Decorative World Map Watermark & Golden Plane Trail on Right -->
+    <svg class="hidden lg:block absolute right-0 top-10 w-[560px] h-auto text-slate-100 pointer-events-none" viewBox="0 0 600 320" fill="currentColor">
+      <path d="M75 65 Q120 45 165 70 T250 60 Q310 40 375 75 T490 65 Q535 85 520 135 T440 185 Q380 215 320 175 T210 195 Q140 225 95 170 T75 65 Z"/>
+      <circle cx="150" cy="110" r="35"/>
+      <circle cx="340" cy="125" r="45"/>
+      <circle cx="465" cy="105" r="28"/>
+    </svg>
+
+    <div class="relative z-10 w-full max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+        
+        <!-- Left Column: Mediterranean / Dubrovnik Harbor Photo + Overlapping 15+ Badge (5 cols) -->
+        <div class="lg:col-span-5">
+          <div class="relative max-w-md mx-auto lg:mx-0">
+            <div class="rounded-2xl overflow-hidden shadow-card">
+              <img
+                src="https://images.unsplash.com/photo-1603477849227-705c424d1d80?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                alt="Historic Mediterranean Harbor & Coastal Fortifications"
+                class="w-full h-[360px] sm:h-[420px] object-cover"
+              />
+            </div>
+
+            <!-- Overlapping Solid Maroon 15+ Years Of Experience Square Badge -->
+            <div class="absolute -bottom-6 -right-3 sm:-right-6 w-32 h-32 sm:w-36 sm:h-36 rounded-2xl bg-maroon text-white flex flex-col items-center justify-center text-center p-4 shadow-xl border-4 border-white">
+              <span class="font-display text-3xl sm:text-4xl font-extrabold leading-none mb-1">15+</span>
+              <span class="text-xs font-medium text-amber-100 leading-snug">Years Of Experience</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Testimonials Quote & Interactive Switcher (7 cols) -->
+        <div class="lg:col-span-7 lg:pl-6">
+          <div class="flex items-center gap-2.5 mb-1">
+            <span class="w-7 h-[1.5px] bg-amberGold"></span>
+            <span class="font-script text-xl text-amberGold">Testimonials</span>
+          </div>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 mb-6">
+            What Our Tourist Say!
+          </h2>
+
+          <!-- Avatar + Pagination Indicator Bar -->
+          <div class="flex items-center justify-between max-w-lg mb-5">
+            <div class="w-16 h-16 rounded-full overflow-hidden border-[3px] border-amberGold shadow-md">
+              <img id="testimonial-avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=85" alt="Rinita Roy" class="w-full h-full object-cover" />
+            </div>
+
+            <!-- Interactive Switcher Controls -->
+            <div class="flex items-center gap-2">
+              <button onclick="prevReview()" aria-label="Previous Testimonial" class="w-9 h-9 rounded-full border border-slate-200 hover:border-maroon hover:bg-maroon hover:text-white text-slate-600 flex items-center justify-center transition-colors cursor-pointer">
+                ←
+              </button>
+              <button onclick="nextReview()" aria-label="Next Testimonial" class="w-9 h-9 rounded-full border border-slate-200 hover:border-maroon hover:bg-maroon hover:text-white text-slate-600 flex items-center justify-center transition-colors cursor-pointer">
+                →
+              </button>
+            </div>
+          </div>
+
+          <!-- Quote Text -->
+          <blockquote id="testimonial-quote" class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6 max-w-xl">
+            "TriNetri Global organized our entire 8-day family tour and temple yatra with remarkable warmth and precision. Every hotel check-in, private transfer, and local guide exceeded our expectations. Truly the most stress-free vacation we have ever experienced!"
+          </blockquote>
+
+          <!-- 5 Golden Stars & Reviewer Name -->
+          <div class="flex items-center gap-1 text-amberGold text-base mb-1.5">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <div>
+            <h4 id="testimonial-name" class="font-display text-lg font-bold text-slate-900">Rinita Roy</h4>
+            <p id="testimonial-role" class="text-xs text-slate-500">Family Explorer • Kolkata</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. RECENT BLOG AND ARTICLES (ASYNCHRONOUS 2-COLUMN BENTO GRID) ==================== -->
+  <section id="blogs" class="w-full bg-mist py-16 lg:py-22">
+    <div class="w-full max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12">
+      
+      <!-- Header Row -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <div class="flex items-center gap-2.5 mb-1">
+            <span class="w-7 h-[1.5px] bg-amberGold"></span>
+            <span class="font-script text-xl text-amberGold">Our Blogs</span>
+          </div>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900">
+            Recent Blog and Articles
+          </h2>
+        </div>
+
+        <button onclick="openBlogModal(0)" class="self-start sm:self-auto inline-flex items-center gap-2.5 bg-maroon hover:bg-maroon-bright text-white text-xs font-semibold pl-5 pr-2 py-2 rounded-full shadow-xs transition-all cursor-pointer group">
+          <span>View All</span>
+          <span class="w-6 h-6 rounded-full bg-white text-maroon flex items-center justify-center group-hover:translate-x-0.5 transition-transform">→</span>
+        </button>
+      </div>
+
+      <!-- Asymmetric 2-Column Bento Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7">
+        
+        <!-- Left Large Featured Card (5 cols) -->
+        <article class="lg:col-span-5 relative rounded-2xl overflow-hidden shadow-card group min-h-[430px] flex flex-col justify-end">
+          <img
+            src="https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=900&q=85"
+            alt="Traveler overlooking scenic mountain lake"
+            class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
+
+          <!-- White Floating Overlay Card at Bottom -->
+          <div class="relative z-10 m-4 sm:m-5 bg-white rounded-2xl p-6 shadow-lg">
+            <div class="flex items-center gap-4 text-[11px] font-medium text-slate-500 mb-2">
+              <span class="inline-flex items-center gap-1 text-maroon font-semibold">
+                <span>👤</span> Admin
+              </span>
+              <span class="inline-flex items-center gap-1">
+                <span>📅</span> Dec 04, 2026
+              </span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-slate-900 mb-2 group-hover:text-maroon transition-colors">
+              The Ultimate Guide to Traveling
+            </h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-4">
+              Discover essential packing strategies, seasonal flight booking windows, and insider cultural etiquette to make every international journey effortless.
+            </p>
+            <button onclick="openBlogModal(0)" class="inline-flex items-center gap-1.5 text-xs font-bold text-maroon hover:text-maroon-dark transition-colors cursor-pointer">
+              <span>Read More</span>
+              <span>→</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Right Stack: 2 Horizontal Cards (7 cols) -->
+        <div class="lg:col-span-7 flex flex-col justify-between gap-7">
+          
+          <!-- Right Card 1 -->
+          <article class="bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover transition-all border border-slate-100 grid grid-cols-1 sm:grid-cols-12 group flex-1">
+            <div class="sm:col-span-5 h-52 sm:h-auto overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=700&q=85"
+                alt="Couple hiking scenic mountain trail"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div class="sm:col-span-7 p-6 flex flex-col justify-center">
+              <div class="flex items-center gap-4 text-[11px] font-medium text-slate-500 mb-2">
+                <span class="inline-flex items-center gap-1 text-maroon font-semibold">
+                  <span>👤</span> Admin
+                </span>
+                <span class="inline-flex items-center gap-1">
+                  <span>📅</span> Nov 28, 2026
+                </span>
+              </div>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900 mb-2 group-hover:text-maroon transition-colors">
+                Ultimate Travel Planning Guide to The Best Adventure Journey
+              </h3>
+              <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                From Himalayan ridge treks to Bali coastal trails, learn how to balance thrill, safety, and local guided experiences.
+              </p>
+              <button onclick="openBlogModal(1)" class="self-start inline-flex items-center gap-1.5 text-xs font-bold text-maroon hover:text-maroon-dark transition-colors cursor-pointer">
+                <span>Read More</span>
+                <span>→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Right Card 2 -->
+          <article class="bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover transition-all border border-slate-100 grid grid-cols-1 sm:grid-cols-12 group flex-1">
+            <div class="sm:col-span-5 h-52 sm:h-auto overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1503220317375-aaad61436b1b?auto=format&fit=crop&w=700&q=85"
+                alt="Solo backpacker overlooking mountain valley"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div class="sm:col-span-7 p-6 flex flex-col justify-center">
+              <div class="flex items-center gap-4 text-[11px] font-medium text-slate-500 mb-2">
+                <span class="inline-flex items-center gap-1 text-maroon font-semibold">
+                  <span>👤</span> Admin
+                </span>
+                <span class="inline-flex items-center gap-1">
+                  <span>📅</span> Nov 15, 2026
+                </span>
+              </div>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900 mb-2 group-hover:text-maroon transition-colors">
+                The Ultimate Guide to Traveling When You Have No Money
+              </h3>
+              <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                Smart off-season pass hacks, homestay swaps, and budget rail routes that let you explore the world without breaking the bank.
+              </p>
+              <button onclick="openBlogModal(2)" class="self-start inline-flex items-center gap-1.5 text-xs font-bold text-maroon hover:text-maroon-dark transition-colors cursor-pointer">
+                <span>Read More</span>
+                <span>→</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. GRAB UP TO 40% OFF SEASONAL PROMO BANNER ==================== -->
+  <section class="relative w-full bg-white pt-14 lg:pt-20 pb-0">
+    <!-- Bottom Half Dark Charcoal Backdrop so Banner Overlaps Smoothly into Footer -->
+    <div class="absolute bottom-0 left-0 right-0 h-1/2 bg-charcoal pointer-events-none"></div>
+
+    <div class="relative z-10 w-full max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12">
+      <div class="relative rounded-3xl overflow-hidden shadow-2xl min-h-[290px] lg:min-h-[320px] flex items-center">
+        
+        <!-- Dark Coastal Ocean Twilight Background -->
+        <img
+          src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=85"
+          alt="Coastal Ocean Twilight Waves"
+          class="absolute inset-0 w-full h-full object-cover object-center"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-900/75 to-slate-900/55"></div>
+
+        <div class="relative z-10 w-full px-6 sm:px-10 lg:px-14 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          
+          <!-- Left: Golden Jagged Starburst 40% Off Badge (3 cols) -->
+          <div class="lg:col-span-3 flex justify-center lg:justify-start">
+            <div class="starburst-badge w-28 h-28 sm:w-32 sm:h-32 bg-amberGold text-slate-950 flex flex-col items-center justify-center text-center shadow-xl p-3">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider leading-none">Save Up To</span>
+              <span class="font-display text-2xl sm:text-3xl font-extrabold leading-tight">40%</span>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider leading-none">Off</span>
+            </div>
+          </div>
+
+          <!-- Center: Bold Headline & Maroon Book Now CTA (6 cols) -->
+          <div class="lg:col-span-6 text-center">
+            <span class="font-script text-xl text-amberGold block mb-1">Limited Time Holiday Deal</span>
+            <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-tight mb-6">
+              Grab Up To <span class="text-amberGold">40%</span> Off On<br />
+              Your Favorite Destination
+            </h2>
+            <button onclick="openBookingModal('40% Off Seasonal Super Saver Package', '$539')" class="inline-flex items-center gap-2.5 bg-maroon hover:bg-maroon-bright text-white text-xs sm:text-sm font-semibold pl-6 pr-2.5 py-2.5 rounded-full shadow-lg transition-all cursor-pointer group">
+              <span>Book Now</span>
+              <span class="w-6 h-6 rounded-full bg-white text-maroon flex items-center justify-center group-hover:translate-x-0.5 transition-transform">→</span>
+            </button>
+          </div>
+
+          <!-- Right: Joyful Traveler with Suitcase & Passport Portrait (3 cols) -->
+          <div class="lg:col-span-3 flex justify-center lg:justify-end">
+            <div class="relative w-44 h-52 sm:w-48 sm:h-56 rounded-2xl overflow-hidden border-2 border-amberGold/60 shadow-xl">
+              <img
+                src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=550&q=85"
+                alt="Happy traveler ready with passport and suitcase"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. FULL-WIDTH DARK CHARCOAL FOOTER (#1E1E1E) ==================== -->
+  <footer id="contact-footer" class="w-full bg-charcoal text-white pt-14 pb-8">
+    <div class="w-full max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12">
+      
+      <!-- Top Contact Info Strip (3 Columns with Circular Golden-Amber Icon Badges) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pb-12 border-b border-white/10">
+        
+        <!-- Contact 1: Location -->
+        <div class="flex items-center gap-4 md:border-r border-white/10 md:pr-6">
+          <div class="w-12 h-12 rounded-full bg-amberGold text-slate-950 flex items-center justify-center shrink-0 shadow-md">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </div>
+          <div>
+            <h4 class="font-display text-base font-bold text-white">Location</h4>
+            <p class="text-xs text-slate-400 mt-0.5">123 Park Street, Kolkata, WB 700016</p>
+          </div>
+        </div>
+
+        <!-- Contact 2: Phone -->
+        <div class="flex items-center gap-4 md:border-r border-white/10 md:px-6">
+          <div class="w-12 h-12 rounded-full bg-amberGold text-slate-950 flex items-center justify-center shrink-0 shadow-md">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>
+          </div>
+          <div>
+            <h4 class="font-display text-base font-bold text-white">Phone</h4>
+            <p class="text-xs text-slate-400 mt-0.5">+91 98765 43210</p>
+          </div>
+        </div>
+
+        <!-- Contact 3: Email -->
+        <div class="flex items-center gap-4 md:pl-6">
+          <div class="w-12 h-12 rounded-full bg-amberGold text-slate-950 flex items-center justify-center shrink-0 shadow-md">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <div>
+            <h4 class="font-display text-base font-bold text-white">Email</h4>
+            <p class="text-xs text-slate-400 mt-0.5">info@travelingcloud.com</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Main 3-Column Footer Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 py-12 border-b border-white/10">
+        
+        <!-- Col 1: Brand Emblem & About TriNetri Global (5 cols) -->
+        <div class="md:col-span-5">
+          <a href="#home" class="inline-flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-full bg-white/10 border border-amberGold/50 flex items-center justify-center">
+              <svg class="w-6 h-6" viewBox="0 0 40 40" fill="none">
+                <circle cx="20" cy="14" r="6" fill="#EAB308"/>
+                <path d="M6 28L15 16L22 24L27 18L34 28H6Z" fill="#9E1B24"/>
+                <path d="M10 31C10 28.5 12 27 14.5 27C15.5 25 17.5 24 20 24C22.5 24 24.5 25 25.5 27C28 27 30 28.5 30 31H10Z" fill="#FFFFFF"/>
+              </svg>
+            </div>
+            <span class="font-display text-xl font-bold text-white">
+              Traveling <span class="text-amberGold">Cloud</span>
+            </span>
+          </a>
+          <h5 class="font-display text-sm font-bold text-white mb-2">About TriNetri Global</h5>
+          <p class="text-xs text-slate-400 leading-relaxed max-w-sm">
+            TriNetri Global is a premier full-service tour and pilgrimage operator specializing in customized family vacations, sacred temple yatras, flight deals, and international adventure itineraries.
+          </p>
+        </div>
+
+        <!-- Col 2: Quick Links (3 cols) -->
+        <div class="md:col-span-3">
+          <h5 class="font-display text-base font-bold text-white mb-4">Quick Links</h5>
+          <ul class="space-y-2.5 text-xs text-slate-400">
+            <li><a href="#home" class="hover:text-amberGold transition-colors flex items-center gap-2"><span class="text-amberGold">›</span> Home</a></li>
+            <li><a href="#about-us" class="hover:text-amberGold transition-colors flex items-center gap-2"><span class="text-amberGold">›</span> About Us</a></li>
+            <li><a href="#tour-packages" class="hover:text-amberGold transition-colors flex items-center gap-2"><span class="text-amberGold">›</span> Tour Packages</a></li>
+            <li><a href="#blogs" class="hover:text-amberGold transition-colors flex items-center gap-2"><span class="text-amberGold">›</span> Travel Blogs</a></li>
+            <li><a href="#contact-footer" class="hover:text-amberGold transition-colors flex items-center gap-2"><span class="text-amberGold">›</span> Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Subscribe Our Newsletter & Follow Us (4 cols) -->
+        <div class="md:col-span-4">
+          <h5 class="font-display text-base font-bold text-white mb-3">Subscribe Our Newsletter</h5>
+          <p class="text-xs text-slate-400 mb-4">Get exclusive seasonal discounts and early-bird yatra schedules directly in your inbox.</p>
+
+          <!-- White Pill Email Input with Embedded Circular Maroon Submit Button -->
+          <form id="newsletter-form" class="relative flex items-center bg-white rounded-full p-1.5 shadow-md mb-6">
+            <input
+              type="email"
+              required
+              placeholder="Enter your email address..."
+              class="w-full bg-transparent text-xs text-slate-900 px-4 py-2 focus:outline-none"
+            />
+            <button type="submit" aria-label="Subscribe" class="w-9 h-9 rounded-full bg-maroon hover:bg-maroon-bright text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              </svg>
+            </button>
+          </form>
+
+          <h6 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Follow Us</h6>
+          <div class="flex items-center gap-2.5">
+            <!-- Facebook -->
+            <a href="#home" aria-label="Facebook" class="w-9 h-9 rounded-full bg-white/10 hover:bg-amberGold hover:text-slate-950 text-white flex items-center justify-center transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            </a>
+            <!-- Twitter / X -->
+            <a href="#home" aria-label="Twitter" class="w-9 h-9 rounded-full bg-white/10 hover:bg-amberGold hover:text-slate-950 text-white flex items-center justify-center transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+            </a>
+            <!-- LinkedIn -->
+            <a href="#home" aria-label="LinkedIn" class="w-9 h-9 rounded-full bg-white/10 hover:bg-amberGold hover:text-slate-950 text-white flex items-center justify-center transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <!-- Instagram -->
+            <a href="#home" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white/10 hover:bg-amberGold hover:text-slate-950 text-white flex items-center justify-center transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" stroke-width="2"/>
+                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" stroke-width="2"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-width="2"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Copyright Bar -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <p>Copyright © 2026 <span class="text-amberGold font-semibold">TriNetri Global</span>. All Rights Reserved.</p>
+        <div class="flex items-center gap-4">
+          <a href="#home" class="hover:text-white transition-colors">Terms &amp; Conditions</a>
+          <span>|</span>
+          <a href="#home" class="hover:text-white transition-colors">Privacy Policy</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ==================== 9. PRE-FILLED TOUR BOOKING MODAL ==================== -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-100 relative">
+      <button onclick="closeBookingModal()" aria-label="Close Modal" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center cursor-pointer">
+        ✕
+      </button>
+
+      <div id="booking-form-view">
+        <span class="font-script text-lg text-amberGold block">Reserve Your Journey</span>
+        <h3 class="font-display text-2xl font-bold text-slate-900 mb-1">Book Your Tour</h3>
+        <p class="text-xs text-slate-500 mb-5">Instant confirmation with our dedicated travel specialist.</p>
+
+        <form id="tour-booking-form" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Selected Package / Destination</label>
+            <input id="modal-package-name" type="text" required value="Bali Tour Packages (5D/4N)" class="w-full bg-mist border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:border-maroon" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Preferred Date</label>
+              <input id="modal-travel-date" type="date" value="2026-12-20" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-maroon" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Travelers</label>
+              <input id="modal-travelers" type="text" value="2 Adults" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-maroon" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
+            <input type="text" required placeholder="Rinita Roy" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-maroon" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Phone / WhatsApp Number *</label>
+            <input type="tel" required placeholder="+91 98765 43210" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-maroon" />
+          </div>
+
+          <div class="pt-1 flex items-center justify-between text-xs text-slate-500">
+            <span>Estimated Package Fare:</span>
+            <span id="modal-package-price" class="font-display text-lg font-extrabold text-maroon">$749</span>
+          </div>
+
+          <button type="submit" class="w-full bg-maroon hover:bg-maroon-bright text-white text-xs sm:text-sm font-semibold py-3.5 rounded-full shadow-md transition-colors cursor-pointer">
+            Confirm Tour Booking
+          </button>
+        </form>
+      </div>
+
+      <!-- Instant Confirmation State -->
+      <div id="booking-success-view" class="hidden text-center py-6">
+        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+          ✓
+        </div>
+        <h3 class="font-display text-2xl font-bold text-slate-900 mb-2">Booking Request Received!</h3>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
+          Thank you for choosing <strong>TriNetri Global</strong>. Our senior itinerary planner will call you within 30 minutes with your customized brochure and invoice.
+        </p>
+        <button onclick="closeBookingModal()" class="bg-maroon hover:bg-maroon-bright text-white text-xs font-semibold px-7 py-3 rounded-full cursor-pointer">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 10. INTERACTIVE BLOG ARTICLE READER MODAL ==================== -->
+  <div id="blog-modal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-100 relative">
+      <button onclick="closeBlogModal()" aria-label="Close Article" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-slate-800 flex items-center justify-center shadow-md cursor-pointer">
+        ✕
+      </button>
+      <div class="h-56 sm:h-64 overflow-hidden">
+        <img id="blog-modal-img" src="" alt="Blog Cover" class="w-full h-full object-cover" />
+      </div>
+      <div class="p-6 sm:p-8">
+        <div class="flex items-center gap-4 text-xs text-slate-500 mb-2">
+          <span class="text-maroon font-semibold">👤 Admin</span>
+          <span id="blog-modal-date">📅 Dec 04, 2026</span>
+        </div>
+        <h3 id="blog-modal-title" class="font-display text-2xl font-bold text-slate-900 mb-3">
+          The Ultimate Guide to Traveling
+        </h3>
+        <p id="blog-modal-content" class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
+          Article body...
+        </p>
+        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+          <button onclick="closeBlogModal(); openBookingModal('Custom Itinerary From Blog Inspiration', '$749')" class="bg-maroon hover:bg-maroon-bright text-white text-xs font-semibold px-6 py-2.5 rounded-full cursor-pointer">
+            Plan This Trip Now
+          </button>
+          <button onclick="closeBlogModal()" class="text-xs font-semibold text-slate-500 hover:text-slate-800 cursor-pointer">
+            Close Article
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Toast Notification -->
+  <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-5 py-3 rounded-full shadow-xl text-xs font-medium flex items-center gap-2.5 border border-amberGold/40">
+    <span class="w-2 h-2 rounded-full bg-amberGold"></span>
+    <span id="toast-message">Subscribed to TriNetri Global updates!</span>
+  </div>
+
+  <!-- ==================== VANILLA JAVASCRIPT INTERACTIVITY ==================== -->
+  <script>
+    // 1. Mobile Navigation Drawer
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const openIcon = document.getElementById('menu-open-icon');
+    const closeIcon = document.getElementById('menu-close-icon');
+
+    mobileBtn.addEventListener('click', () => {
+      mobileDrawer.classList.toggle('hidden');
+      openIcon.classList.toggle('hidden');
+      closeIcon.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.add('hidden');
+        openIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+      });
+    });
+
+    // 2. Hero Search Bar -> Opens Pre-filled Booking Modal
+    document.getElementById('hero-search-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const dest = document.getElementById('search-destination').value;
+      const activity = document.getElementById('search-activity').value;
+      const date = document.getElementById('search-date').value;
+      const guests = document.getElementById('search-guests').value;
+
+      openBookingModal(`${dest} (${activity})`, '$749', date, guests);
+    });
+
+    // 3. Tour Booking Modal Controls
+    function openBookingModal(packageName, price, dateVal, guestsVal) {
+      document.getElementById('booking-form-view').classList.remove('hidden');
+      document.getElementById('booking-success-view').classList.add('hidden');
+
+      document.getElementById('modal-package-name').value = packageName || 'Bali Tour Packages (5D/4N)';
+      document.getElementById('modal-package-price').textContent = price || '$749';
+      if (dateVal) document.getElementById('modal-travel-date').value = dateVal;
+      if (guestsVal) document.getElementById('modal-travelers').value = guestsVal;
+
+      document.getElementById('booking-modal').classList.remove('hidden');
+    }
+
+    function closeBookingModal() {
+      document.getElementById('booking-modal').classList.add('hidden');
+    }
+
+    document.getElementById('tour-booking-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('booking-form-view').classList.add('hidden');
+      document.getElementById('booking-success-view').classList.remove('hidden');
+      e.target.reset();
+    });
+
+    // 4. Interactive Testimonials Switcher
+    const testimonials = [
+      {
+        name: 'Rinita Roy',
+        role: 'Family Explorer • Kolkata',
+        avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=85',
+        quote: '"TriNetri Global organized our entire 8-day family tour and temple yatra with remarkable warmth and precision. Every hotel check-in, private transfer, and local guide exceeded our expectations. Truly the most stress-free vacation we have ever experienced!"'
+      },
+      {
+        name: 'Arjun Chatterjee',
+        role: 'International Traveler • Mumbai',
+        avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=85',
+        quote: '"Our 7-day Japan & Kyoto cherry blossom tour was planned down to the bullet train seat reservations. TriNetri Global saved us over 25% on flights and gave us unforgettable local food experiences."'
+      },
+      {
+        name: 'Meenakshi & Suresh Iyer',
+        role: 'Temple Yatra Pilgrims • Chennai',
+        avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=85',
+        quote: '"Traveling with senior parents requires extra care, and TriNetri Global delivered beyond words. From VIP darshan assistance in Himachal to clean, comfortable mountain resorts, everything ran like clockwork."'
+      }
+    ];
+
+    let reviewIndex = 0;
+
+    function renderReview(idx) {
+      const item = testimonials[idx];
+      document.getElementById('testimonial-name').textContent = item.name;
+      document.getElementById('testimonial-role').textContent = item.role;
+      document.getElementById('testimonial-avatar').src = item.avatar;
+      document.getElementById('testimonial-quote').textContent = item.quote;
+    }
+
+    function nextReview() {
+      reviewIndex = (reviewIndex + 1) % testimonials.length;
+      renderReview(reviewIndex);
+    }
+
+    function prevReview() {
+      reviewIndex = (reviewIndex - 1 + testimonials.length) % testimonials.length;
+      renderReview(reviewIndex);
+    }
+
+    // 5. Interactive Blog Article Reader Modal
+    const blogArticles = [
+      {
+        title: 'The Ultimate Guide to Traveling',
+        date: '📅 Dec 04, 2026',
+        img: 'https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=1000&q=85',
+        content: 'Whether you are embarking on your first international holiday or planning a multi-generational family tour, smart preparation transforms travel stress into pure wonder. Always book mid-week flights 6 to 8 weeks in advance, keep digital copies of visas and hotel vouchers offline, and pack modular layers adaptable to changing mountain or coastal microclimates.'
+      },
+      {
+        title: 'Ultimate Travel Planning Guide to The Best Adventure Journey',
+        date: '📅 Nov 28, 2026',
+        img: 'https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=1000&q=85',
+        content: 'Great adventure journeys balance adrenaline with local expertise. From sunrise ridge hikes in Himachal Pradesh to kayaking through Ha Long Bay limestone caves in Vietnam, partnering with certified local guides ensures access to hidden viewpoints while keeping safety and sustainability front and center.'
+      },
+      {
+        title: 'The Ultimate Guide to Traveling When You Have No Money',
+        date: '📅 Nov 15, 2026',
+        img: 'https://images.unsplash.com/photo-1503220317375-aaad61436b1b?auto=format&fit=crop&w=1000&q=85',
+        content: 'Exploring the world on a shoestring budget is all about timing and local immersion. Travel during shoulder seasons to unlock up to 40% lower accommodation rates, use regional rail passes, eat at family-run neighborhood kitchens, and bundle flight + stay combos with TriNetri Global.'
+      }
+    ];
+
+    function openBlogModal(idx) {
+      const article = blogArticles[idx] || blogArticles[0];
+      document.getElementById('blog-modal-title').textContent = article.title;
+      document.getElementById('blog-modal-date').textContent = article.date;
+      document.getElementById('blog-modal-img').src = article.img;
+      document.getElementById('blog-modal-content').textContent = article.content;
+      document.getElementById('blog-modal').classList.remove('hidden');
+    }
+
+    function closeBlogModal() {
+      document.getElementById('blog-modal').classList.add('hidden');
+    }
+
+    // 6. Newsletter Form & Toast
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+
+    document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Subscribed! Exclusive travel deals sent to your inbox.');
+    });
+  </script>
+</body>
+</html>
